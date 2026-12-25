@@ -1,7 +1,7 @@
 {
     "name": "Photon",
     "alias": "photon",
-    "description": "Photon \u2014 a standalone photography / portfolio child of the Base template.",
+    "description": "Photon \u2014 a standalone photo-portfolio template, child of the Base template.",
     "keywords": [],
     "priority": 100,
     "providers": [

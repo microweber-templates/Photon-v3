@@ -1,45 +1,46 @@
 /* =============================================================================
-   Photon — ported identity stylesheet (standalone Base-child port).
-
-   Faithful port of the legacy Photon v1 template's OWN identity rules
-   (style.css + colors/dark.css, the default "dark" photography scheme):
-   the fixed left side-navigation, the dark portfolio canvas, thin uppercase
-   typography and the signature masonry hover-zoom gallery. The legacy
-   Bootstrap-3 / module-skin CSS was NOT dumped wholesale (it collides with
-   Base's Bootstrap 5); only Photon's identity is reproduced here, self-contained
-   so the standalone <head> document renders without a framework dependency.
-   Colours live inline here (dark scheme) + tokenised in design-styles/design-vars.css.
+   Photon — standalone photo-portfolio template.
+   Identity CSS ported from the legacy Photon style.css + colors/dark.css
+   (dark was the default colour scheme). Everything is scoped under body.Photon
+   so it only paints this template's pages.
    ============================================================================= */
 
-/* ---- reset-lite (from legacy style.css) --------------------------------- */
-.Photon *,
-.Photon *:before,
-.Photon *:after { box-sizing: border-box; }
-
-.Photon {
-    margin: 0;
-    font-family: "Segoe UI", "Open Sans", Roboto, sans-serif;
+body.Photon {
+    font-family: var(--mw-font-family-sans-serif, 'Open Sans', 'Segoe UI', Roboto, sans-serif);
     font-size: 14px;
     line-height: 1.5;
-    background-color: #212124;
-    color: #c8c8c8;
-    -webkit-font-smoothing: antialiased;
+    background-color: var(--mw-body-background-color, #212124);
+    color: var(--mw-body-color, #c8c8c8);
+    margin: 0;
 }
 
-.Photon img { border: none; max-width: 100%; }
-
-.Photon h1,
-.Photon h2,
-.Photon h3,
-.Photon h4,
-.Photon h5,
-.Photon h6 { margin: 10px 0; font-weight: 100; color: #fff; }
-
-.Photon a { text-decoration: none; color: #c8c8c8; transition: color .2s; }
-.Photon a:hover { color: #fff; }
-
-.Photon hr {
+body.Photon img {
     border: none;
+    max-width: 100%;
+}
+
+body.Photon h1,
+body.Photon h2,
+body.Photon h3,
+body.Photon h4,
+body.Photon h5,
+body.Photon h6 {
+    margin: 10px 0;
+    font-weight: 100;
+}
+
+body.Photon a {
+    text-decoration: none;
+    color: var(--mw-link-color, #c8c8c8);
+}
+
+body.Photon a:hover,
+body.Photon a:focus {
+    color: var(--mw-link-hover-color, #ffffff);
+}
+
+body.Photon hr {
+    border: medium none;
     height: 1px;
     min-height: 1px;
     overflow: hidden;
@@ -47,288 +48,275 @@
     background: rgba(153, 153, 153, 0.25);
 }
 
-/* ---- shell -------------------------------------------------------------- */
-#site-main { position: relative; min-height: 100vh; }
-
-/* ---- side navigation (the Photon signature) ---------------------------- */
-#sidenav {
+/* ---------- Fixed left sidenav masthead ---------- */
+body.Photon #sidenav {
     position: fixed;
     overflow: hidden;
     z-index: 2;
-    width: 58px;
+    width: 250px;
     left: 0;
     top: 0;
     bottom: 0;
-    background-color: #0d0d0d;
+    background-color: var(--mw-header-background-color, #0d0d0d);
     color: #fff;
-    transition: all .3s;
+    transition: all 0.3s;
 }
 
-#sidenav.active { width: 250px; }
+body.Photon #sidenav a {
+    text-decoration: none;
+    color: #fff;
+}
 
-#side-nav-content {
+body.Photon #side-nav-content {
     position: relative;
-    height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 15px 0 60px 15px;
-    width: 203px;
-    opacity: 0;
-    transform-origin: top left;
-    transition: all .3s;
+    padding: 15px;
+    height: 100%;
 }
 
-#sidenav.active > #side-nav-content {
-    opacity: 1;
-    left: 0;
-    transform: scale(1, 1);
+body.Photon .photon-brand {
+    display: block;
+    padding: 10px 0 20px;
 }
 
-#sidenav a,
-#sidenav { color: #fff; }
-
-.photon-brand {
-    display: inline-block;
-    padding: 6px 0 10px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 22px;
-    font-weight: 300;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #fff;
+body.Photon #main-navigation {
+    padding-top: 20px;
 }
 
-.photon-brand img { margin-right: 10px; vertical-align: middle; }
+body.Photon #main-navigation ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
-/* vertical uppercase menu — targets both static <ul> and the <module type="menu"> output */
-#main-navigation { padding-top: 40px; }
-#main-navigation ul { list-style: none; margin: 0; padding: 0; }
-#main-navigation ul ul { padding-left: 20px; }
-#main-navigation li { list-style: none; }
+body.Photon #main-navigation ul ul {
+    padding-left: 20px;
+}
 
-#main-navigation li a {
+body.Photon #main-navigation li {
+    list-style: none;
+}
+
+body.Photon #main-navigation li a {
     text-transform: uppercase;
     display: block;
     padding: 5px 0;
-    color: rgba(255, 255, 255, 0.7);
-    transition: padding .2s, background-color .2s, color .2s;
+    color: var(--mw-header-link-color, rgba(255, 255, 255, 0.7));
+    transition: padding 0.2s;
 }
 
-#main-navigation li a:hover,
-#main-navigation li a:focus {
+body.Photon #main-navigation li a:hover,
+body.Photon #main-navigation li a:focus {
     padding-left: 8px;
     background-color: #2d2d2d;
-    color: #fff;
+    color: var(--mw-header-link-hover-color, #fff);
 }
 
-#main-navigation li a.active {
+body.Photon #main-navigation li a.active {
     color: #fff;
     background-color: #2d2d2d;
     padding-left: 8px;
 }
 
-/* social links (module or static) */
-#side-nav-content .mw-social-links,
-.photon-socials { padding: 20px 0; height: auto; overflow: hidden; }
+/* ---------- Sidenav social links ---------- */
+body.Photon #side-nav-content .mw-social-links {
+    padding: 20px 0;
+    height: auto;
+    overflow: hidden;
+}
 
-#side-nav-content .mw-social-links a,
-.photon-socials a {
+body.Photon #side-nav-content .mw-social-links a {
     border-radius: 0;
     margin: 0 8px 8px 0;
     float: left;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
     background-color: #191919;
-    color: #fff;
-    transition: all .2s;
+    transition: all 0.2s;
 }
 
-#side-nav-content .mw-social-links a:hover,
-.photon-socials a:hover { background-color: #3b3b3b; }
-
-#copyright {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    padding: 15px;
-    font-size: 12px;
-    color: #808080;
+body.Photon #side-nav-content .mw-social-links a:hover,
+body.Photon #side-nav-content .mw-social-links a:focus {
+    background-color: #3b3b3b;
 }
 
-/* mobile hamburger */
-#mobile-menu {
-    display: block;
+/* ---------- Mobile menu toggle ---------- */
+body.Photon #mobile-menu {
+    display: none;
     position: absolute;
-    top: 28px;
-    right: 1px;
+    top: 14px;
+    right: 15px;
     width: 30px;
     cursor: pointer;
-    background: #0d0d0d;
     padding: 0 12px 12px 12px;
     box-sizing: content-box;
-    z-index: 3;
 }
-#mobile-menu span {
+
+body.Photon #mobile-menu span {
     display: block;
     height: 3px;
     margin-bottom: 6px;
     background: rgba(255, 255, 255, 0.7);
 }
 
-/* ---- main content area -------------------------------------------------- */
-#main-content {
-    opacity: 0;
-    transition: all .3s;
-    padding-left: 60px;
-}
-#main-content.active { opacity: 1; }
-
-@media (min-width: 800px) {
-    #sidenav.active ~ #main-content { padding-left: 250px; }
+/* ---------- Main content area ---------- */
+body.Photon #main-content {
+    transition: all 0.3s;
+    padding-left: 250px;
+    min-height: 100vh;
 }
 
-.main-content-holder {
+body.Photon .main-content-holder {
     max-width: 1200px;
     margin: auto;
     padding: 40px;
 }
 
-/* ---- hero / section titles --------------------------------------------- */
-.photon-hero { padding: 60px 40px 30px; }
-.photon-hero .kicker {
-    display: block;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #3f86cc;
-    margin-bottom: 10px;
-}
-.photon-hero h1 {
-    font-size: 46px;
-    text-transform: uppercase;
-    font-weight: 100;
-    line-height: 1.1;
-    margin: 0 0 16px;
-}
-.photon-hero p { max-width: 640px; color: #c8c8c8; }
-
-.main-title,
-.photon-section-title {
-    text-transform: uppercase;
-    font-size: 30px;
-    font-weight: 100;
-    padding-bottom: 20px;
-    margin: 0;
+body.Photon .main-content-holder.fullwidth {
+    max-width: none;
+    padding: 0;
+    background: none !important;
 }
 
-/* ---- masonry / justified gallery (signature hover-zoom) ---------------- */
-.photon-gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    padding: 4px 40px 40px;
-}
-.photon-tile {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    min-height: 260px;
-}
-.photon-tile .bgimg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    transition: all .3s ease-in;
-}
-.photon-tile:hover .bgimg { transform: scale(1.1, 1.1); }
-
-.photon-tile .caption {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 20px;
-    color: #fff;
-    opacity: 0;
-    transform: scale(1.2, 1.2);
-    background-color: rgba(0, 0, 0, 0.8);
-    transition: all .3s ease-in;
-}
-.photon-tile:hover .caption { transform: scale(1, 1); opacity: 1; }
-.photon-tile .caption h3 {
-    text-transform: uppercase;
-    font-size: 22px;
-    margin: 0 0 6px;
-    color: #fff;
-}
-.photon-tile .caption .description { color: rgba(255, 255, 255, 0.7); }
-
-/* gradient placeholder "photo" tones — real photography is supplied by the
-   Live-Edit pictures/posts modules or imported demo content. */
-.photon-tile.t1 .bgimg { background-image: linear-gradient(135deg, #2b2b31, #43464f); }
-.photon-tile.t2 .bgimg { background-image: linear-gradient(135deg, #3a2f2a, #5a4a3e); }
-.photon-tile.t3 .bgimg { background-image: linear-gradient(135deg, #22303a, #35525f); }
-.photon-tile.t4 .bgimg { background-image: linear-gradient(135deg, #2f2a3a, #4a3e5f); }
-.photon-tile.t5 .bgimg { background-image: linear-gradient(135deg, #2a3a2f, #3e5f4a); }
-.photon-tile.t6 .bgimg { background-image: linear-gradient(135deg, #3a2a35, #5f3e55); }
-
-/* ---- buttons ------------------------------------------------------------ */
-#site-main .btn,
-.photon-btn {
+/* ---------- Header cart (top-right) ---------- */
+body.Photon #header-cart {
     display: inline-block;
-    padding: 10px 15px;
-    border: 1px solid #adadad;
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    text-align: center;
+    width: 170px;
+    z-index: 99;
+    color: #fff;
+}
+
+body.Photon #header-cart * {
+    color: #fff;
+}
+
+body.Photon #header-cart .cart-small {
+    border-radius: 99px;
+    padding: 10px 20px;
+    background: #303030;
+}
+
+/* ---------- Buttons ---------- */
+body.Photon .btn,
+body.Photon .mw-ui-btn {
+    display: inline-block;
+    padding: var(--mw-btn-padding-block, 10px) var(--mw-btn-padding-inline, 15px);
+    border-width: 1px;
+    border-style: solid;
     text-transform: uppercase;
     text-align: center;
     border-radius: 0;
+    height: auto;
     background-color: transparent;
-    color: #adadad;
-    cursor: pointer;
-    transition: all .2s;
+    color: var(--mw-btn-text-color, #adadad);
+    border-color: var(--mw-btn-border-color, #adadad);
+    transition: all 0.2s;
 }
-#site-main .btn:hover,
-.photon-btn:hover { border-color: #3f86cc; color: #fff; }
 
-/* ---- footer band (standalone static footer) ---------------------------- */
-.photon-footer {
-    background-color: #0d0d0d;
-    color: #808080;
+body.Photon .btn:hover,
+body.Photon .mw-ui-btn:hover,
+body.Photon .btn:focus,
+body.Photon .mw-ui-btn:focus {
+    background-color: var(--mw-btn-background-hover-color, #2d2d2d);
+    color: #fff;
+}
+
+/* ---------- Photo / posts gallery (home) ---------- */
+body.Photon .photon-gallery {
+    padding: 0;
+}
+
+body.Photon .photon-gallery .masonry-item,
+body.Photon .photon-gallery .mw-post-item {
+    overflow: hidden;
+}
+
+body.Photon .photon-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease-in;
+}
+
+body.Photon .photon-gallery a:hover img,
+body.Photon .photon-gallery a:focus img {
+    transform: scale(1.08, 1.08);
+}
+
+/* ---------- Site footer ---------- */
+body.Photon .site-footer {
+    padding: 40px;
     text-align: center;
-    padding: 30px 40px;
-}
-.photon-footer .photon-socials { display: flex; justify-content: center; flex-wrap: wrap; }
-.photon-footer .photon-socials a { float: none; margin: 0 4px 8px; }
-.photon-footer a { color: #c8c8c8; }
-.photon-footer .photon-footer-nav { margin-bottom: 14px; }
-.photon-footer .photon-footer-nav a { margin: 0 12px; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
-
-/* ---- responsive --------------------------------------------------------- */
-@media (max-width: 980px) {
-    .photon-gallery { grid-template-columns: repeat(2, 1fr); }
+    background-color: var(--mw-footer-primary-color, #0d0d0d);
+    color: var(--mw-footer-link-color, #c8c8c8);
 }
 
-@media (max-width: 769px) {
-    #mobile-menu { top: 10px; right: 15px; }
-    #sidenav { height: 45px; width: 100%; }
-    #sidenav.active { width: 100%; height: auto; }
-    #sidenav > #side-nav-content { opacity: 0; display: none; }
-    #sidenav.active > #side-nav-content { opacity: 1; display: block; width: 100%; }
-    #main-content,
-    #sidenav.active ~ #main-content { padding-left: 0; padding-top: 55px; }
-    .photon-hero { padding: 30px 20px; }
-    .photon-hero h1 { font-size: 32px; }
-    .main-content-holder { padding: 20px; }
-    .photon-gallery { grid-template-columns: 1fr; padding: 4px 20px 20px; }
-    #copyright { position: static; }
+body.Photon .site-footer a {
+    color: var(--mw-footer-link-color, #c8c8c8);
+}
+
+body.Photon .site-footer .mw-social-links {
+    display: inline-block;
+    padding: 10px 0;
+}
+
+body.Photon #copyright {
+    padding: 15px;
+    font-size: 12px;
+    color: #808080;
+}
+
+/* ---------- Form fields ---------- */
+body.Photon #main-content textarea,
+body.Photon #main-content select,
+body.Photon #main-content input[type="text"],
+body.Photon #main-content input[type="password"],
+body.Photon #main-content input[type="email"],
+body.Photon #main-content input[type="number"],
+body.Photon #main-content input[type="tel"],
+body.Photon #main-content input[type="search"],
+body.Photon #main-content .mw-ui-field,
+body.Photon #main-content .form-control {
+    padding: 10px;
+    border-width: 0;
+    border-radius: 0;
+    max-width: 100%;
+    background-color: #2d2d2d;
+    border-color: transparent;
+    color: #c8c8c8;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 769px), (max-height: 500px) {
+    body.Photon #sidenav {
+        width: 100%;
+        height: auto;
+        bottom: auto;
+        position: relative;
+    }
+
+    body.Photon #mobile-menu {
+        display: block;
+        top: 10px;
+        right: 15px;
+    }
+
+    body.Photon #sidenav:not(.active) #side-nav-content {
+        display: none;
+    }
+
+    body.Photon #main-content {
+        padding-left: 0;
+    }
+
+    body.Photon #header-cart {
+        text-align: center;
+    }
+
+    body.Photon #copyright {
+        position: static;
+    }
 }

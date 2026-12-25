@@ -1,6 +1,6 @@
 {
     "name": "microweber-templates/photon",
-    "description": "Photon — a standalone photography / portfolio child of the Base template.",
+    "description": "Photon — a standalone photo-portfolio template, child of the Base template.",
     "type": "microweber-template",
     "authors": [
         {
@@ -13,8 +13,8 @@
         "cms",
         "template",
         "photon",
-        "photography",
         "portfolio",
+        "photography",
         "child",
         "base"
     ],
