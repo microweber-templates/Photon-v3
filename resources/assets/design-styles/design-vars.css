@@ -1,0 +1,36 @@
+/* =============================================================================
+   Photon template — design tokens (design-vars layer).
+   Ported from the legacy Photon v1 template (style.css + colors/dark.css, the
+   default dark photography scheme). Contains ONLY :root custom properties, to
+   match the Big/Base/Events design-styles/design-vars.css pattern.
+
+   Loaded by Base's master.blade.php as <link id="mw-template-design-vars-child">:
+   AFTER Base's default design-vars.css (so this template's identity wins) and
+   BEFORE the saved colour scheme + live_edit.css (so user/Live-Edit edits override).
+   ============================================================================= */
+:root {
+    --mw-font-family-sans-serif: "Segoe UI", "Open Sans", Roboto, sans-serif;
+    --mw-primary-color: #3f86cc;
+    --mw-link-color: #3f86cc;
+    --mw-body-background-color: #212124;
+    --mw-body-color: #c8c8c8;
+    --mw-heading-color: #ffffff;
+    --mw-header-background-color: #0d0d0d;
+    --mw-header-link-color: #ffffff;
+    --mw-header-link-hover-color: #ffffff;
+    --mw-footer-background-color: #0d0d0d;
+    --mw-footer-primary-color: #808080;
+    --mw-footer-link-color: #c8c8c8;
+    --mw-btn-padding-block: 10px;
+    --mw-btn-padding-inline: 15px;
+    --mw-btn-background-color: transparent;
+    --mw-btn-background-hover-color: #3f86cc;
+    --mw-btn-border-color: #adadad;
+    --mw-btn-text-color: #adadad;
+    --mw-btn-secondary-background-color: #2d2d2d;
+    --mw-btn-secondary-background-hover-color: #3b3b3b;
+    --mw-btn-secondary-border-color: #2d2d2d;
+    --mw-btn-outline-background-hover-color: #3f86cc;
+    --mw-btn-outline-text-color: #adadad;
+    --mw-btn-outline-border-color: #adadad;
+}

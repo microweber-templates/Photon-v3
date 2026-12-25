@@ -1,0 +1,11 @@
+{
+    "name": "Photon",
+    "alias": "photon",
+    "description": "Photon \u2014 a standalone photography / portfolio child of the Base template.",
+    "keywords": [],
+    "priority": 100,
+    "providers": [
+        "Templates\\Photon\\Providers\\PhotonTemplateServiceProvider"
+    ],
+    "files": []
+}
